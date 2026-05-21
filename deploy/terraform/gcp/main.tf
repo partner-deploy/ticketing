@@ -52,7 +52,8 @@ resource "google_compute_firewall" "enable-all-private-cluster-ip-ranges" {
   network = var.network
 
   allow {
-    protocol = "all"
+    protocol = "tcp"
+    ports    = ["3389"]
   }
   source_ranges = toset(["10.0.0.0/22","192.168.0.0/22","192.168.64.0/22"])
 }
